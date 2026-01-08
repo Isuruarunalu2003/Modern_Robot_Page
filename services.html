@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ROBOTECH | Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root{
+  --primary:#3fdcff;
+  --text:#eaf6ff;
+  --border:rgba(255,255,255,.12);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Orbitron",sans-serif;
+}
+
+body{
+  background:#040b16;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ================= VIDEO BACKGROUND ================= */
+.video-bg{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+}
+.video-bg video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.22;
+}
+
+/* ================= PARTICLE CANVAS ================= */
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+
+/* ================= OVERLAY ================= */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top, rgba(63,220,255,.25), #040b16 65%);
+  z-index:-1;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:rgba(6,20,38,.7);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:700;
+}
+.logo span{color:var(--primary);}
+.logo img{width:46px}
+
+nav a{
+  margin-left:28px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:13px;
+  opacity:.7;
+}
+nav a:hover{color:var(--primary);opacity:1}
+
+/* ================= SERVICES ================= */
+.services-wrapper{
+  max-width:1200px;
+  margin:120px auto;
+  padding:0 24px;
+  position:relative;
+}
+
+/* Robot images */
+.robot{
+  position:absolute;
+  width:220px;
+  opacity:.55;
+  animation:float 6s ease-in-out infinite;
+  filter:drop-shadow(0 0 30px rgba(63,220,255,.6));
+}
+.robot.left{
+  left:-80px;
+  top:120px;
+}
+.robot.right{
+  right:-80px;
+  bottom:80px;
+  animation-delay:3s;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-25px)}
+}
+
+/* Grid: 2 rows x 2 columns */
+.services{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:36px;
+  position:relative;
+  z-index:2;
+}
+
+/* ================= CARD ================= */
+.card{
+  padding:38px;
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.25s;
+  opacity:0;
+  transform:translateY(50px);
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover{
+  box-shadow:0 0 40px rgba(63,220,255,.2);
+}
+
+/* Neon icon */
+.icon{
+  font-size:42px;
+  color:var(--primary);
+  margin-bottom:18px;
+  animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+  0%{text-shadow:0 0 10px var(--primary);}
+  50%{text-shadow:0 0 30px var(--primary);}
+  100%{text-shadow:0 0 10px var(--primary);}
+}
+
+.card h3{
+  color:var(--primary);
+  margin-bottom:12px;
+}
+.card p{
+  font-size:13px;
+  opacity:.85;
+  line-height:1.6;
+}
+
+/* ================= MODAL ================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+.modal.active{display:flex;}
+
+.modal-content{
+  max-width:520px;
+  padding:40px;
+  border-radius:22px;
+  background:#060f1f;
+  border:1px solid var(--border);
+  animation:zoom .35s ease;
+}
+
+@keyframes zoom{
+  from{transform:scale(.85);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.close{
+  position:absolute;
+  top:18px;
+  right:22px;
+  font-size:26px;
+  cursor:pointer;
+  color:var(--primary);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:30px;
+  font-size:12px;
+  opacity:.6;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .services{grid-template-columns:1fr;}
+  .robot{display:none;}
+  nav{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+<div class="video-bg">
+  <video autoplay muted loop playsinline>
+    <source src="https://cdn.coverr.co/videos/coverr-futuristic-robot-technology-7202/1080p.mp4">
+  </video>
+</div>
+
+<canvas id="particles"></canvas>
+<div class="overlay"></div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <img src="./src/icon.png">
+      <span>ROBOTECH</span>
+    </div>
+    <nav>
+      <a href="./index.html">HOME</a>
+      <a href="./produc.html">PRODUCT</a>
+      <a href="./about.html">ABOUT</a>
+      <a href="./contact.html">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<section class="services-wrapper">
+
+  <!-- Animated robots -->
+  <img src="./src/ser1.png" class="robot left">
+  <img src="./src/ser2.png" class="robot right">
+
+  <div class="services">
+
+    <div class="card" data-title="AI Robotics Development" data-desc="Humanoid and autonomous robots powered by advanced neural intelligence.">
+      <i class="fas fa-robot icon"></i>
+      <h3>AI Robotics Development</h3>
+      <p>Neural-powered humanoid robotics.</p>
+    </div>
+
+    <div class="card" data-title="Industrial Automation" data-desc="Precision automation for factories and logistics.">
+      <i class="fas fa-industry icon"></i>
+      <h3>Industrial Automation</h3>
+      <p>Smart robotic manufacturing.</p>
+    </div>
+
+    <div class="card" data-title="Defense & Surveillance" data-desc="AI-driven aerial and ground surveillance units.">
+      <i class="fas fa-shield-halved icon"></i>
+      <h3>Defense & Surveillance</h3>
+      <p>Advanced security robotics.</p>
+    </div>
+
+    <div class="card" data-title="Research & Prototyping" data-desc="Rapid robotics R&D for startups and labs.">
+      <i class="fas fa-flask icon"></i>
+      <h3>Research & Prototyping</h3>
+      <p>Fast innovation solutions.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>© 2025 ROBOTECH. All rights reserved.</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="close">&times;</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc" style="margin-top:14px;font-size:14px;opacity:.85;"></p>
+  </div>
+</div>
+
+<script>
+/* ================= MODAL ================= */
+const modal=document.getElementById("modal"),
+title=document.getElementById("modalTitle"),
+desc=document.getElementById("modalDesc");
+
+document.querySelectorAll(".card").forEach(c=>{
+  c.onclick=()=>{
+    title.textContent=c.dataset.title;
+    desc.textContent=c.dataset.desc;
+    modal.classList.add("active");
+  }
+});
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("active")}
+document.querySelector(".close").onclick=()=>modal.classList.remove("active");
+
+/* ================= SCROLL REVEAL ================= */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>e.isIntersecting&&e.target.classList.add("show"));
+},{threshold:.2});
+document.querySelectorAll(".card").forEach(c=>observer.observe(c));
+
+/* ================= PARTICLES ================= */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let w,h,particles=[];
+function resize(){
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
+}
+window.onresize=resize;resize();
+
+for(let i=0;i<90;i++){
+  particles.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*2+1,
+    vx:(Math.random()-.5)*.5,
+    vy:(Math.random()-.5)*.5
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="rgba(63,220,255,.6)";
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>

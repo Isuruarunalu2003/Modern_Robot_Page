@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ROBOTECH | About Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#3fdcff;
+  --text:#eaf6ff;
+  --border:rgba(255,255,255,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Orbitron",sans-serif;}
+
+body{
+  background:#040b16;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.neon-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at var(--x,20%) var(--y,30%), rgba(63,220,255,.18), transparent 40%),
+    radial-gradient(circle at calc(100% - var(--x,20%)) calc(100% - var(--y,30%)), rgba(26,120,255,.14), transparent 40%);
+  transition:background-position .15s linear;
+}
+
+/* HEADER */
+header{
+  background:rgba(6,20,38,.75);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{display:flex;gap:10px;font-weight:700;align-items:center;}
+.logo span{color:var(--primary);}
+.logo img{width:52px}
+
+nav a{
+  margin-left:28px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:13px;
+  opacity:.7;
+}
+nav a.active, nav a:hover{opacity:1;color:var(--primary);}
+
+/* SECTION */
+section{
+  max-width:900px;
+  margin:80px auto;
+  padding:0 24px;
+}
+
+/* ROBOT ICON */
+.robot-wrap{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.robot-icon{
+  width:90px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(63,220,255,.6));
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+  100%{transform:translateY(0)}
+}
+
+h1{
+  font-size:38px;
+}
+
+/* TEXT */
+p{
+  font-size:14px;
+  opacity:.85;
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+/* CARD */
+.card{
+  margin-top:40px;
+  padding:30px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  opacity:0;
+  transform:translateY(40px);
+  transition:.8s ease;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* PROFILE */
+.profile{
+  display:flex;
+  gap:25px;
+  align-items:center;
+  margin-top:20px;
+}
+
+.profile img{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--primary);
+  box-shadow:0 0 25px rgba(63,220,255,.6);
+  transition:.4s;
+}
+
+.profile img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 40px rgba(63,220,255,.9);
+}
+
+/* ABOUT IMAGE */
+.about-img{
+  position:fixed;
+  bottom:20px;
+  left:30px;
+  z-index:2;
+  pointer-events:none;
+}
+
+.about-img img{
+  width:880px;
+  opacity:0.85;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.6;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-img{display:none}
+}
+@media(max-width:700px){
+  nav{display:none}
+  .profile{flex-direction:column;text-align:center}
+  .robot-wrap{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="neon-bg"></div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <img src="./src/icon.png">
+      <span>ROBOTECH</span>
+    </div>
+    <nav>
+      <a href="./index.html">HOME</a>
+      <a href="./product.html">PRODUCT</a>
+      <a href="./services.html">SERVICES</a>
+      <a href="./contact.html">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+
+  <div class="robot-wrap">
+    <img src="./src/robot.png" class="robot-icon">
+    <h1>About ROBOTECH</h1>
+  </div>
+
+  <p class="card">
+    ROBOTECH is a next-generation robotics company focused on AI-driven
+    autonomous systems for industry, defense, and exploration.
+  </p>
+
+  <p class="card">
+    Our mission is to merge artificial intelligence with advanced robotics
+    to build machines that extend human capability.
+  </p>
+
+  <div class="card">
+    <h2 style="color:var(--primary);margin-bottom:10px;">Founder</h2>
+    <div class="profile">
+      <img src="./src/me.jpg">
+      <p>
+        Robotics enthusiast and AI developer passionate about building
+        intelligent systems that shape the future of human–machine collaboration.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="color:var(--primary);margin-bottom:10px;">Our Vision</h2>
+    <p>
+      To create intelligent machines that work alongside humans,
+      shaping a safer, smarter future.
+    </p>
+  </div>
+
+  <div class="about-img">
+    <img src="./src/about.png">
+  </div>
+
+</section>
+
+<footer>© 2025 ROBOTECH. All rights reserved.</footer>
+
+<script>
+/* Scroll reveal */
+const cards = document.querySelectorAll(".card");
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("show");
+    }
+  });
+},{threshold:0.15});
+
+cards.forEach(card=>observer.observe(card));
+
+/* Neon background movement */
+document.addEventListener("mousemove", e=>{
+  const x = Math.round((e.clientX / window.innerWidth) * 100);
+  const y = Math.round((e.clientY / window.innerHeight) * 100);
+  document.documentElement.style.setProperty("--x", x + "%");
+  document.documentElement.style.setProperty("--y", y + "%");
+});
+</script>
+
+</body>
+</html>

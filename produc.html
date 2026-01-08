@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ROBOTECH | Product Showcase</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#3fdcff;
+  --text:#eaf6ff;
+  --border:rgba(255,255,255,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Orbitron",sans-serif;}
+body{
+  background:#040b16;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ================= NEON BACKGROUND ================= */
+.neon-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(63,220,255,.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(26,120,255,.12), transparent 40%);
+  animation:pulse 6s infinite alternate;
+}
+@keyframes pulse{
+  0%{filter:brightness(1);}
+  100%{filter:brightness(1.3);}
+}
+
+/* ================= HEADER & NAV ================= */
+header{
+  backdrop-filter:blur(12px);
+  background:rgba(6,20,38,.75);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.logo span{color:var(--primary);}
+.logo img{width:52px}
+
+nav a{
+  margin-left:28px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:13px;
+  opacity:.75;
+  transition:.3s;
+}
+nav a:hover{
+  opacity:1;
+  color:var(--primary);
+}
+
+/* ================= TITLE ================= */
+.title{
+  max-width:1200px;
+  margin:70px auto 30px;
+  padding:0 24px;
+}
+.title h1{
+  font-size:clamp(28px,4vw,40px);
+  letter-spacing:2px;
+}
+
+/* ================= PRODUCTS ================= */
+.products{
+  max-width:1200px;
+  margin:auto;
+  padding:24px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:32px;
+}
+.card{
+  opacity:0;
+  transform:translateY(40px);
+  transition:.8s;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+}
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.card:hover{
+  box-shadow:0 0 40px rgba(63,220,255,.4);
+  transform:translateY(-10px);
+}
+.card img{
+  max-width:200px;
+  height:220px;
+  object-fit:contain;
+  margin:0 auto 20px;
+  filter:drop-shadow(0 0 25px rgba(63,220,255,.4));
+}
+.card h3{color:var(--primary);margin-bottom:10px;}
+.card p{font-size:13px;opacity:.8;margin-bottom:20px;}
+.btn{
+  margin-top:auto;
+  padding:10px 24px;
+  background:linear-gradient(135deg,#3fdcff,#1a78ff);
+  border-radius:6px;
+  color:#001018;
+  text-decoration:none;
+  font-size:12px;
+}
+
+/* ================= MODAL ================= */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.4s;
+  z-index:20;
+}
+.modal.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.modal-box{
+  background:#061426;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:30px;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(63,220,255,.4);
+}
+.modal-box h2{color:var(--primary);margin-bottom:15px;}
+.modal-box p{font-size:13px;opacity:.85;}
+.close{
+  margin-top:20px;
+  display:inline-block;
+  cursor:pointer;
+  color:var(--primary);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.6;
+  font-size:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:700px){
+  nav{display:none;}
+  .title{text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="neon-bg"></div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <img src="./src/icon.png" alt="ROBOTECH">
+      <span>ROBOTECH</span>
+    </div>
+    <nav>
+      <a href="./index.html">HOME</a>
+      <a href="./about.html">ABOUT</a>
+      <a href="./services.html">SERVICES</a>
+      <a href="./contact.html">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<section class="title">
+  <h1>PRODUCT SHOWCASE</h1>
+</section>
+
+<section class="products">
+  <div class="card" data-title="SENTINEL-X1" data-desc="Autonomous humanoid robot with neural AI and precision control.">
+    <img src="./src/p1.png">
+    <h3>SENTINEL-X1</h3>
+    <p>Autonomous humanoid unit for precision tasks.</p>
+    <a href="#" class="btn">LEARN MORE</a>
+  </div>
+
+  <div class="card" data-title="QUADEK-740" data-desc="Heavy-duty quadruped robot built for industrial terrain.">
+    <img src="./src/p2.png">
+    <h3>QUADEK-740</h3>
+    <p>Industrial quadruped exploration robot.</p>
+    <a href="#" class="btn">LEARN MORE</a>
+  </div>
+
+  <div class="card" data-title="AERO-EYE" data-desc="Advanced aerial drone with 360° vision and adaptive AI.">
+    <img src="./src/p3.png">
+    <h3>AERO-EYE</h3>
+    <p>AI-powered aerial surveillance drone.</p>
+    <a href="#" class="btn">LEARN MORE</a>
+  </div>
+</section>
+
+<footer>© 2025 ROBOTECH. All rights reserved.</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <div class="close" id="closeModal">CLOSE</div>
+  </div>
+</div>
+
+<script>
+// ===== Scroll reveal =====
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add("show");
+  });
+},{threshold:.2});
+document.querySelectorAll(".card").forEach(card=>observer.observe(card));
+
+// ===== Modal =====
+const modal=document.getElementById("modal");
+const title=document.getElementById("modalTitle");
+const desc=document.getElementById("modalDesc");
+
+document.querySelectorAll(".btn").forEach(btn=>{
+  btn.onclick=e=>{
+    e.preventDefault();
+    const card=btn.closest(".card");
+    title.textContent=card.dataset.title;
+    desc.textContent=card.dataset.desc;
+    modal.classList.add("active");
+  };
+});
+document.getElementById("closeModal").onclick=()=>modal.classList.remove("active");
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("active");};
+
+// ===== Interactive neon background =====
+document.addEventListener("mousemove",e=>{
+  document.querySelector(".neon-bg").style.background=
+    `radial-gradient(circle at ${e.clientX}px ${e.clientY}px,
+    rgba(63,220,255,.25), transparent 35%),
+     radial-gradient(circle at 80% 70%, rgba(26,120,255,.15), transparent 40%)`;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ROBOTECH | Contact</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root{
+  --primary:#3fdcff;
+  --text:#eaf6ff;
+  --border:rgba(255,255,255,.12);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Orbitron",sans-serif;
+}
+
+body{
+  background:#040b16;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,rgba(63,220,255,.25),#040b16 65%);
+  z-index:-2;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:rgba(6,20,38,.7);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:700;
+}
+.logo span{color:var(--primary);}
+.logo img{width:46px;}
+nav a{
+  margin-left:28px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:13px;
+  opacity:.7;
+}
+nav a:hover{color:var(--primary);opacity:1}
+
+/* ================= CONTACT ================= */
+.contact{
+  max-width:1200px;
+  margin:120px auto;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+/* ================= MAP ================= */
+.map-box{
+  height:470px;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:#060f1f;
+  box-shadow:0 0 30px rgba(63,220,255,.35);
+  animation:mapGlow 4s ease-in-out infinite;
+}
+.map-box iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  filter:invert(90%) hue-rotate(180deg) contrast(1.1);
+}
+@keyframes mapGlow{
+  0%,100%{box-shadow:0 0 25px rgba(63,220,255,.25)}
+  50%{box-shadow:0 0 45px rgba(63,220,255,.6)}
+}
+
+/* ================= FORM ================= */
+.form-box{
+  padding:40px;
+  border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+}
+.form-box h2{
+  color:var(--primary);
+  margin-bottom:8px;
+}
+.form-box p{
+  font-size:13px;
+  opacity:.8;
+  margin-bottom:26px;
+}
+
+/* Inputs */
+.field{
+  position:relative;
+  margin-bottom:26px;
+}
+.field input,
+.field textarea{
+  width:100%;
+  padding:14px;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--text);
+  outline:none;
+  font-size:13px;
+}
+.field textarea{
+  height:110px;
+  resize:none;
+}
+.field label{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:12px;
+  opacity:.6;
+  pointer-events:none;
+  transition:.3s;
+  background:#040b16;
+  padding:0 6px;
+}
+.field input:focus + label,
+.field textarea:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:not(:placeholder-shown) + label{
+  top:-7px;
+  font-size:10px;
+  color:var(--primary);
+}
+
+/* Button */
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(120deg,#3fdcff,#00aaff);
+  color:#00121f;
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover{
+  box-shadow:0 0 25px rgba(63,220,255,.7);
+  transform:translateY(-2px);
+}
+
+/* ================= ROBOT ================= */
+.robot{
+  position:absolute;
+  right:-100px;
+  bottom:80px;
+  width:440px;
+  animation:floatRobot 6s ease-in-out infinite, glowRobot 3s ease-in-out infinite;
+  transition:.3s;
+  filter:drop-shadow(0 0 35px rgba(63,220,255,.7));
+  pointer-events:none;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:30px;
+  font-size:12px;
+  opacity:.6;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .contact{
+    grid-template-columns:1fr;
+  }
+  nav{display:none;}
+  .robot{
+    position:relative;
+    right:auto;
+    bottom:auto;
+    margin:40px auto 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="overlay"></div>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <img src="./src/icon.png">
+      <span>ROBOTECH</span>
+    </div>
+    <nav>
+      <a href="./index.html">HOME</a>
+      <a href="./product.html">PRODUCT</a>
+      <a href="./about.html">ABOUT</a>
+      <a href="./services.html">SERVICES</a>
+    </nav>
+  </div>
+</header>
+
+<section class="contact">
+
+  <!-- MAP LEFT -->
+  <div class="map-box">
+    <iframe
+      src="https://www.google.com/maps?q=Tokyo&t=&z=12&ie=UTF8&iwloc=&output=embed"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <!-- FORM RIGHT -->
+  <div class="form-box">
+    <h2>Contact ROBOTECH</h2>
+    <p>Our AI team will respond shortly.</p>
+
+    <!-- 🔥 Replace YOUR_FORM_ID -->
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="contactForm">
+
+      <div class="field">
+        <input type="text" name="name" required placeholder=" ">
+        <label>Your Name</label>
+      </div>
+
+      <div class="field">
+        <input type="email" name="email" required placeholder=" ">
+        <label>Email Address</label>
+      </div>
+
+      <div class="field">
+        <textarea name="message" required placeholder=" "></textarea>
+        <label>Your Message</label>
+      </div>
+
+      <button type="submit">SEND MESSAGE</button>
+    </form>
+  </div>
+
+</section>
+
+<!-- ROBOT -->
+<img src="./src/p6.png" class="robot" id="robot">
+
+<footer>© 2025 ROBOTECH. All rights reserved.</footer>
+
+<script>
+/* ================= PARTICLES ================= */
+const canvas=document.getElementById("particles"),
+ctx=canvas.getContext("2d");
+let w,h,ps=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+resize();window.onresize=resize;
+
+for(let i=0;i<70;i++){
+  ps.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*2+1,
+    vx:(Math.random()-.5)*.4,
+    vy:(Math.random()-.5)*.4
+  });
+}
+(function animate(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="rgba(63,220,255,.6)";
+  ps.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+})();
+
+/* ================= ROBOT REACT ================= */
+const robot=document.getElementById("robot");
+document.querySelectorAll("input,textarea").forEach(el=>{
+  el.onfocus=()=>robot.style.transform="translateY(-35px) rotate(-4deg)";
+  el.oninput=()=>robot.style.transform="translateY(-45px) rotate(4deg)";
+  el.onblur=()=>robot.style.transform="translateY(0) rotate(0)";
+});
+document.getElementById("contactForm").onsubmit=()=>{
+  robot.style.transform="scale(1.1) rotate(8deg)";
+};
+</script>
+
+</body>
+</html>
